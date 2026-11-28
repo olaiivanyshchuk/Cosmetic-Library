@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cosmetic Library — бібліотека косметичних засобів">
+    <title>Cosmetic Library | Практична робота №6</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">✿</span>
+                Cosmetic Library
+            </a>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button">
+                    <span id="themeIcon">☾</span>
+                    <span id="themeText">Темна тема</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">YOUR BEAUTY COLLECTION</span>
+                <h1>Бібліотека косметики</h1>
+                <p>Зберігайте та переглядайте улюблені косметичні засоби в одному місці.</p>
+            </div>
+            <div class="welcome-icon">✧</div>
+        </section>
+
+        <section class="toolbar">
+            <div class="search-wrapper">
+                <label for="searchInput">Пошук засобів</label>
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Знайти косметичний засіб..."
+                    >
+                </div>
+            </div>
+
+            <button class="button button-primary" id="refreshButton" type="button">
+                ↻ Оновити
+            </button>
+        </section>
+
+        <section class="state-controls">
+            <div>
+                <h2>Перевірка станів екрана</h2>
+                <p>Оберіть стан для демонстрації роботи інтерфейсу.</p>
+            </div>
+
+            <div class="state-buttons">
+                <button class="button button-secondary active" data-show-state="content" type="button">Дані</button>
+                <button class="button button-secondary" data-show-state="loading" type="button">Завантаження</button>
+                <button class="button button-secondary" data-show-state="empty" type="button">Порожній</button>
+                <button class="button button-secondary" data-show-state="error" type="button">Помилка</button>
+            </div>
+        </section>
+
+        <section class="library-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Моя колекція</h2>
+                    <p>Ваші косметичні засоби</p>
+                </div>
+                <span class="counter" id="itemCounter">4 засоби</span>
+            </div>
+
+            <div class="state-container">
+
+                <!-- LOADING STATE -->
+                <div data-state="loading" class="state-block is-hidden" aria-live="polite">
+                    <div class="skeleton-grid">
+                        <div class="skeleton-card">
+                            <div class="skeleton-image"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line short"></div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton-image"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line short"></div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton-image"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line short"></div>
+                        </div>
+                    </div>
+                    <p class="loading-text">Завантаження косметичних засобів...</p>
+                </div>
+
+                <!-- CONTENT STATE -->
+                <div data-state="content" class="state-block">
+                    <div class="products-grid" id="productsGrid"></div>
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div data-state="empty" class="state-block is-hidden">
+                    <div class="empty-content">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="26" y="34" width="48" height="55" rx="9" stroke="currentColor" stroke-width="3"/>
+                                <path d="M38 34V24C38 19 42 15 47 15H53C58 15 62 19 62 24V34" stroke="currentColor" stroke-width="3"/>
+                                <path d="M40 56H60M40 66H55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M72 16L76 24L85 26L78 32L80 41L72 36L64 41L66 32L59 26L68 24L72 16Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Поки нічого не знайдено</h3>
+                        <p>Схоже, у вашій колекції немає косметичних засобів за цим запитом.</p>
+                        <button class="button button-primary" id="resetButton" type="button">
+                            Показати всі засоби
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ERROR STATE -->
+                <div data-state="error" class="state-block is-hidden" aria-live="assertive">
+                    <div class="empty-content">
+                        <div class="error-icon">!</div>
+                        <h3>Не вдалося завантажити дані</h3>
+                        <p>Під час отримання інформації сталася помилка. Спробуйте ще раз.</p>
+                        <span class="error-code">ERROR 500 · SERVER ERROR</span>
+                        <button class="button button-primary" id="retryButton" type="button">
+                            ↻ Повторити спробу
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- UI KIT -->
+        <section class="ui-kit-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DESIGN SYSTEM</span>
+                    <h2>UI Kit Showcase</h2>
+                    <p>Бібліотека стандартизованих компонентів інтерфейсу.</p>
+                </div>
+            </div>
+
+            <div class="ui-kit-grid">
+                <div class="ui-card">
+                    <h3>Кнопки</h3>
+                    <p>Основні типи елементів керування.</p>
+                    <div class="component-examples">
+                        <button class="button button-primary" type="button">Primary</button>
+                        <button class="button button-secondary" type="button">Secondary</button>
+                        <button class="button button-danger" type="button">Danger</button>
+                        <button class="button button-primary" type="button" disabled>Disabled</button>
+                    </div>
+                </div>
+
+                <div class="ui-card">
+                    <h3>Поля введення</h3>
+                    <p>Стани форми та валідації.</p>
+
+                    <div class="form-group">
+                        <label for="demoName">Назва засобу</label>
+                        <input id="demoName" type="text" placeholder="Наприклад, крем">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="demoError">Поле з помилкою</label>
+                        <input id="demoError" class="input-error" type="text" value="Невірне значення">
+                        <span class="validation-message">Перевірте введені дані.</span>
+                    </div>
+                </div>
+
+                <div class="ui-card">
+                    <h3>Картка компонента</h3>
+                    <p>Приклад уніфікованої картки.</p>
+                    <div class="mini-product-card">
+                        <span class="mini-product-icon">✿</span>
+                        <div>
+                            <strong>Skincare product</strong>
+                            <span>Засіб для догляду</span>
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Cosmetic Library · Практична робота №6</p>
+            <p>HTML · CSS · Vanilla JavaScript</p>
+        </footer>
+    </main>
+</body>
+</html>
