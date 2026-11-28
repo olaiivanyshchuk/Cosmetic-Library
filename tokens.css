@@ -1,8 +1,3 @@
-
-/* =================================
-   LEVEL 1 — PRIMITIVE TOKENS
-================================= */
-
 :root {
     --pink-50: #FFF7F7;
     --pink-100: #FCE8E8;
@@ -50,11 +45,6 @@
 
     --transition: 0.25s ease;
 }
-
-/* =================================
-   LEVEL 2 — SEMANTIC TOKENS
-================================= */
-
 :root {
     --bg-page: var(--neutral-50);
     --bg-surface: var(--neutral-0);
@@ -94,11 +84,6 @@
 
     --shadow-surface: 0 4px 18px rgba(0, 0, 0, 0.15);
 }
-
-/* =================================
-   LEVEL 3 — COMPONENT TOKENS
-================================= */
-
 :root {
     --btn-primary-bg: var(--color-primary);
     --btn-primary-text: var(--text-inverse);
