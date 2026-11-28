@@ -1,8 +1,4 @@
 
-// =====================================
-// 1. PRODUCT DATA
-// =====================================
-
 const initialProducts = [
     {
         id: 1,
@@ -42,10 +38,6 @@ let products = [...initialProducts];
 let filteredProducts = [...products];
 let loadingTimer = null;
 
-// =====================================
-// 2. DOM ELEMENTS
-// =====================================
-
 const stateBlocks = document.querySelectorAll("[data-state]");
 const stateButtons = document.querySelectorAll("[data-show-state]");
 
@@ -61,9 +53,6 @@ const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 const themeText = document.getElementById("themeText");
 
-// =====================================
-// 3. RENDER STATE
-// =====================================
 
 function renderState(stateName) {
     const validStates = ["loading", "content", "empty", "error"];
@@ -99,9 +88,6 @@ function renderState(stateName) {
     updateCounter();
 }
 
-// =====================================
-// 4. RENDER PRODUCTS
-// =====================================
 
 function renderProducts() {
     productsGrid.innerHTML = "";
@@ -143,9 +129,6 @@ function renderProducts() {
     });
 }
 
-// =====================================
-// 5. UPDATE COUNTER
-// =====================================
 
 function updateCounter() {
     const count = products.length;
@@ -172,10 +155,6 @@ function getWordForm(number) {
     return "засобів";
 }
 
-// =====================================
-// 6. SEARCH AND FILTER
-// =====================================
-
 function filterProducts() {
     const query = searchInput.value.trim().toLowerCase();
 
@@ -198,9 +177,6 @@ function filterProducts() {
 
 searchInput.addEventListener("input", filterProducts);
 
-// =====================================
-// 7. DELETE PRODUCTS
-// =====================================
 
 productsGrid.addEventListener("click", event => {
     const deleteButton = event.target.closest("[data-delete-id]");
@@ -218,10 +194,6 @@ productsGrid.addEventListener("click", event => {
     filterProducts();
 });
 
-// =====================================
-// 8. RESET PRODUCTS
-// =====================================
-
 function resetProducts() {
     products = [...initialProducts];
     filteredProducts = [...products];
@@ -234,9 +206,6 @@ function resetProducts() {
 
 resetButton.addEventListener("click", resetProducts);
 
-// =====================================
-// 9. ASYNCHRONOUS LOADING
-// =====================================
 
 function simulateLoading() {
     renderState("loading");
@@ -262,10 +231,6 @@ function simulateLoading() {
     }, 1800);
 }
 
-// =====================================
-// 10. BUTTON EVENTS
-// =====================================
-
 stateButtons.forEach(button => {
     button.addEventListener("click", () => {
         renderState(button.dataset.showState);
@@ -276,9 +241,6 @@ refreshButton.addEventListener("click", simulateLoading);
 
 retryButton.addEventListener("click", simulateLoading);
 
-// =====================================
-// 11. THEME SWITCHER
-// =====================================
 
 function toggleTheme() {
     const currentTheme = document.documentElement.dataset.theme;
@@ -294,10 +256,6 @@ function toggleTheme() {
 }
 
 themeToggle.addEventListener("click", toggleTheme);
-
-// =====================================
-// 12. INITIALIZATION
-// =====================================
 
 renderProducts();
 updateCounter();
